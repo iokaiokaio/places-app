@@ -7,6 +7,7 @@ import {
     useMap,
     useMapEvents,
 } from 'react-leaflet';
+import MarkerClusterGroup from 'react-leaflet-cluster';
 import L from 'leaflet';
 import type { Place } from '../types';
 
@@ -66,17 +67,19 @@ const PlacesMap = ({
             />
             <FlyToPlace place={selectedPlace} />
             <ClickHandler onMapClick={onMapClick} />
-            {places.map((p) => (
-                <Marker
-                    key={p.ID}
-                    position={[p.Latitude, p.Longitude]}
-                    icon={p.ID === selectedId ? selectedIcon : normalIcon}
-                    zIndexOffset={p.ID === selectedId ? 1000 : 0}
-                    eventHandlers={{ click: () => onSelect(p.ID) }}
-                >
-                    <Popup>{p.Name}</Popup>
-                </Marker>
-            ))}
+            <MarkerClusterGroup>
+                {places.map((p) => (
+                    <Marker
+                        key={p.ID}
+                        position={[p.Latitude, p.Longitude]}
+                        icon={p.ID === selectedId ? selectedIcon : normalIcon}
+                        zIndexOffset={p.ID === selectedId ? 1000 : 0}
+                        eventHandlers={{ click: () => onSelect(p.ID) }}
+                    >
+                        <Popup>{p.Name}</Popup>
+                    </Marker>
+                ))}
+            </MarkerClusterGroup>
         </MapContainer>
     );
 };
